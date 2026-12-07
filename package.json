@@ -2,7 +2,7 @@
   "name": "zero",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@10.15.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "go": "pnpm docker:db:up && pnpm run dev",
     "prepare": "husky",
