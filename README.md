@@ -53,10 +53,20 @@ Watch this helpful video tutorial on how to set up Zero locally:
 **Required Versions:**
 
 - [Node.js](https://nodejs.org/en/download) (v18 or higher)
-- [pnpm](https://pnpm.io) (v10 or higher)
+- [pnpm](https://pnpm.io) (v12.26.0)
 - [Docker](https://docs.docker.com/engine/install/) (v20 or higher)
 
 Before running the application, you'll need to set up services and configure environment variables. For more details on environment variables, see the [Environment Variables](#environment-variables) section.
+
+The local PostgreSQL container uses host port `5432` by default. Before starting it, make sure no other local PostgreSQL service is listening on the port used by `DATABASE_URL` (by default, `localhost:5432`). Stop the other service or change the Docker port mapping and the port in `DATABASE_URL` to match.
+
+This repository uses pnpm 12. If npm blocks pnpm's install scripts when installing it globally, allow them explicitly:
+
+```bash
+npm install -g pnpm@12.26.0 --allow-scripts=pnpm
+```
+
+If dependency installation reports `ERR_PNPM_IGNORED_BUILDS`, run `pnpm approve-builds`, approve the required dependency scripts, then run `pnpm install` again.
 
 ### Setup Options
 
@@ -222,6 +232,8 @@ Zero uses PostgreSQL for storing data. Here's how to set it up:
    ```bash
    pnpm docker:db:up
    ```
+
+   The local Valkey service uses Bitnami's legacy image because the `docker.io/bitnami/valkey:8.0` tag is unavailable. The legacy image is no longer maintained.
 
    This creates a database with:
 
